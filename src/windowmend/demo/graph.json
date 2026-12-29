@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "name": "dock_events",
+      "grain": "hour",
+      "extent": [
+        "2024-02-01",
+        "2024-04-01"
+      ]
+    },
+    {
+      "name": "weather",
+      "grain": "day",
+      "extent": [
+        "2024-02-01",
+        "2024-04-01"
+      ]
+    },
+    {
+      "name": "cargo_day",
+      "grain": "day",
+      "extent": [
+        "2024-02-02",
+        "2024-04-01"
+      ],
+      "reads": [
+        {
+          "asset": "dock_events"
+        },
+        {
+          "asset": "weather",
+          "lag": 1
+        }
+      ]
+    },
+    {
+      "name": "rolling_three",
+      "grain": "day",
+      "extent": [
+        "2024-02-04",
+        "2024-04-01"
+      ],
+      "reads": [
+        {
+          "asset": "cargo_day",
+          "lookback": 2
+        }
+      ]
+    },
+    {
+      "name": "month_book",
+      "grain": "month",
+      "extent": [
+        "2024-02-01",
+        "2024-04-01"
+      ],
+      "reads": [
+        {
+          "asset": "rolling_three"
+        }
+      ]
+    }
+  ]
+}
